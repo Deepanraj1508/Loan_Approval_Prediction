@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-02-07T14:34:54.592553+00:00",
+  "sklearn_version": "1.8.0",
+  "model_type": "Pipeline(preprocess=ColumnTransformer, model=LogisticRegression)",
+  "feature_columns": [
+    "Gender",
+    "Married",
+    "Dependents",
+    "Education",
+    "Self_Employed",
+    "ApplicantIncome",
+    "CoapplicantIncome",
+    "LoanAmount",
+    "Loan_Amount_Term",
+    "Credit_History",
+    "Property_Area"
+  ],
+  "target_column": "Loan_Status",
+  "metrics": {
+    "accuracy": 0.8617886178861789,
+    "precision": 0.84,
+    "recall": 0.9882352941176471
+  },
+  "data_path": "data/loan_prediction.csv"
+}

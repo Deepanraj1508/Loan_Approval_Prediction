@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loan Approval Prediction</title>
+    <link rel="stylesheet" href="/ui/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Loan Approval Prediction</h1>
+        <p class="muted">Minimal UI calling the FastAPI backend.</p>
+      </header>
+
+      <section class="card">
+        <form id="loan-form">
+          <div class="grid">
+            <label>
+              Gender
+              <select name="Gender" required>
+                <option>Male</option>
+                <option>Female</option>
+              </select>
+            </label>
+
+            <label>
+              Married
+              <select name="Married" required>
+                <option>No</option>
+                <option selected>Yes</option>
+              </select>
+            </label>
+
+            <label>
+              Dependents
+              <select name="Dependents" required>
+                <option selected>0</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3+</option>
+              </select>
+            </label>
+
+            <label>
+              Education
+              <select name="Education" required>
+                <option selected>Graduate</option>
+                <option>Not Graduate</option>
+              </select>
+            </label>
+
+            <label>
+              Self Employed
+              <select name="Self_Employed" required>
+                <option selected>No</option>
+                <option>Yes</option>
+              </select>
+            </label>
+
+            <label>
+              Property Area
+              <select name="Property_Area" required>
+                <option selected>Urban</option>
+                <option>Semiurban</option>
+                <option>Rural</option>
+              </select>
+            </label>
+
+            <label>
+              Applicant Income
+              <input name="ApplicantIncome" type="number" step="1" min="0" value="5000" required />
+            </label>
+
+            <label>
+              Coapplicant Income
+              <input name="CoapplicantIncome" type="number" step="1" min="0" value="0" required />
+            </label>
+
+            <label>
+              Loan Amount
+              <input name="LoanAmount" type="number" step="1" min="0" value="128" required />
+            </label>
+
+            <label>
+              Loan Amount Term (months)
+              <input name="Loan_Amount_Term" type="number" step="1" min="0" value="360" required />
+            </label>
+
+            <label>
+              Credit History
+              <select name="Credit_History" required>
+                <option value="1" selected>1.0</option>
+                <option value="0">0.0</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Predict</button>
+            <button type="button" id="health-btn" class="secondary">Health</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Result</h2>
+        <div id="result" class="result muted">Submit the form to get a prediction.</div>
+        <details class="details">
+          <summary>Raw response</summary>
+          <pre id="output" class="output muted"></pre>
+        </details>
+      </section>
+    </main>
+
+    <script src="/ui/app.js"></script>
+  </body>
+</html>
+
