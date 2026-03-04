@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Application | LoanFlow</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .form-card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-check:checked+.btn-outline-primary {
+            background-color: #0d6efd;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="/ui/index.html">LoanFlow</a>
+            <div class="ms-auto">
+                <a href="/ui/index.html" class="nav-link">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-card">
+                    <h2 class="fw-bold mb-2">Loan Application Form</h2>
+                    <p class="text-muted mb-4">Provide accurate information for better prediction results.</p>
+
+                    <form id="loan-form">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Age</label>
+                                <input name="person_age" type="number" class="form-control" value="25" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Gender</label>
+                                <select name="person_gender" class="form-select" required>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Education</label>
+                                <select name="person_education" class="form-select" required>
+                                    <option value="Bachelor">Bachelor</option>
+                                    <option value="Master">Master</option>
+                                    <option value="Associate">Associate</option>
+                                    <option value="High School">High School</option>
+                                    <option value="Doctorate">Doctorate</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Home Ownership</label>
+                                <select name="person_home_ownership" class="form-select" required>
+                                    <option value="RENT">Rent</option>
+                                    <option value="MORTGAGE">Mortgage</option>
+                                    <option value="OWN">Own</option>
+                                    <option value="OTHER">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Annual Income ($)</label>
+                                <input name="person_income" type="number" class="form-control" value="50000" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Work Experience (Years)</label>
+                                <input name="person_emp_exp" type="number" class="form-control" value="2" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Loan Amount ($)</label>
+                                <input name="loan_amnt" type="number" class="form-control" value="10000" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Loan Intent</label>
+                                <select name="loan_intent" class="form-select" required>
+                                    <option value="PERSONAL">Personal</option>
+                                    <option value="EDUCATION">Education</option>
+                                    <option value="MEDICAL">Medical</option>
+                                    <option value="VENTURE">Venture</option>
+                                    <option value="HOMEIMPROVEMENT">Home Improvement</option>
+                                    <option value="DEBTCONSOLIDATION">Debt Consolidation</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Loan Interest Rate (%)</label>
+                                <input name="loan_int_rate" type="number" step="0.01" class="form-control" value="11.0"
+                                    required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Credit Score</label>
+                                <input name="credit_score" type="number" class="form-control" value="650" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Credit History Length (Years)</label>
+                                <input name="cb_person_cred_hist_length" type="number" class="form-control" value="2"
+                                    required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Previous Default?</label>
+                                <select name="previous_loan_defaults_on_file" class="form-select" required>
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Loan as % of Income</label>
+                                <input name="loan_percent_income" type="number" step="0.01" class="form-control"
+                                    value="0.2" required />
+                            </div>
+                        </div>
+
+                        <div class="mt-5">
+                            <button type="submit" class="btn btn-primary w-100 py-3 fs-5">Calculate Approval
+                                Status</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-top py-4 mt-5">
+        <div class="container text-center text-muted small">
+            © 2026 LoanFlow AI. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

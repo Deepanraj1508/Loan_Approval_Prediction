@@ -1,25 +1,27 @@
 {
-  "created_at": "2026-02-07T14:34:54.592553+00:00",
-  "sklearn_version": "1.8.0",
+  "created_at": "2026-03-04T15:17:13.213176+00:00",
+  "sklearn_version": "1.7.2",
   "model_type": "Pipeline(preprocess=ColumnTransformer, model=LogisticRegression)",
   "feature_columns": [
-    "Gender",
-    "Married",
-    "Dependents",
-    "Education",
-    "Self_Employed",
-    "ApplicantIncome",
-    "CoapplicantIncome",
-    "LoanAmount",
-    "Loan_Amount_Term",
-    "Credit_History",
-    "Property_Area"
+    "person_age",
+    "person_gender",
+    "person_education",
+    "person_income",
+    "person_emp_exp",
+    "person_home_ownership",
+    "loan_amnt",
+    "loan_intent",
+    "loan_int_rate",
+    "loan_percent_income",
+    "cb_person_cred_hist_length",
+    "credit_score",
+    "previous_loan_defaults_on_file"
   ],
-  "target_column": "Loan_Status",
+  "target_column": "loan_status",
   "metrics": {
-    "accuracy": 0.8617886178861789,
-    "precision": 0.84,
-    "recall": 0.9882352941176471
+    "accuracy": 0.8993333333333333,
+    "precision": 0.7888067581837381,
+    "recall": 0.747
   },
-  "data_path": "data/loan_prediction.csv"
+  "data_path": "data/loan_data.csv"
 }

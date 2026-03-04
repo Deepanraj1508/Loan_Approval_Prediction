@@ -14,17 +14,19 @@ from pydantic import BaseModel, Field
 
 
 class LoanApplication(BaseModel):
-    Gender: str = Field(..., description="Male/Female")
-    Married: str = Field(..., description="Yes/No")
-    Dependents: str = Field(..., description="0/1/2/3+")
-    Education: str = Field(..., description="Graduate/Not Graduate")
-    Self_Employed: str = Field(..., description="Yes/No")
-    ApplicantIncome: float
-    CoapplicantIncome: float
-    LoanAmount: float = Field(..., description="Loan amount (dataset units)")
-    Loan_Amount_Term: float = Field(..., description="Term in months")
-    Credit_History: float = Field(..., description="0.0 or 1.0")
-    Property_Area: str = Field(..., description="Urban/Semiurban/Rural")
+    person_age: float
+    person_gender: str = Field(..., description="male/female")
+    person_education: str = Field(..., description="Master/High School/Bachelor/Associate/Doctorate")
+    person_income: float
+    person_emp_exp: float
+    person_home_ownership: str = Field(..., description="RENT/OWN/MORTGAGE/OTHER")
+    loan_amnt: float
+    loan_intent: str = Field(..., description="PERSONAL/EDUCATION/MEDICAL/VENTURE/HOMEIMPROVEMENT/DEBTCONSOLIDATION")
+    loan_int_rate: float
+    loan_percent_income: float
+    cb_person_cred_hist_length: float
+    credit_score: float
+    previous_loan_defaults_on_file: str = Field(..., description="Yes/No")
 
 
 class PredictionResponse(BaseModel):
@@ -68,8 +70,8 @@ def health():
     return {"status": "ok", "model_loaded": model is not None, "model_path": MODEL_PATH}
 
 
-@app.post("/predict", response_model=PredictionResponse)
-def predict(payload: LoanApplication):
+@app.post("/calculate_approval_status", response_model=PredictionResponse)
+def calculate_approval_status(payload: LoanApplication):
     global model
     if model is None:
         # Lazy reload in case the user trained after starting the server.
@@ -79,6 +81,8 @@ def predict(payload: LoanApplication):
             status_code=503,
             detail=f"Model not found at '{MODEL_PATH}'. Train first: python src/train.py",
         )
+    
+    print(payload)
 
     X = pd.DataFrame([payload.model_dump()])
 
@@ -87,9 +91,9 @@ def predict(payload: LoanApplication):
         proba = None
         if hasattr(model, "predict_proba"):
             probs = model.predict_proba(X)[0]
-            # Classes are typically ['N','Y'] but we check defensively
-            if hasattr(model, "classes_") and "Y" in list(model.classes_):
-                y_index = list(model.classes_).index("Y")
+            # Classes are now [0, 1]
+            if hasattr(model, "classes_") and 1 in list(model.classes_):
+                y_index = list(model.classes_).index(1)
                 proba = float(probs[y_index])
             else:
                 proba = float(max(probs))

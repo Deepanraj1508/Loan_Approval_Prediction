@@ -25,37 +25,41 @@ except ImportError:  # pragma: no cover
 
 
 FEATURE_COLUMNS = [
-    "Gender",
-    "Married",
-    "Dependents",
-    "Education",
-    "Self_Employed",
-    "ApplicantIncome",
-    "CoapplicantIncome",
-    "LoanAmount",
-    "Loan_Amount_Term",
-    "Credit_History",
-    "Property_Area",
+    "person_age",
+    "person_gender",
+    "person_education",
+    "person_income",
+    "person_emp_exp",
+    "person_home_ownership",
+    "loan_amnt",
+    "loan_intent",
+    "loan_int_rate",
+    "loan_percent_income",
+    "cb_person_cred_hist_length",
+    "credit_score",
+    "previous_loan_defaults_on_file",
 ]
-TARGET_COLUMN = "Loan_Status"
+TARGET_COLUMN = "loan_status"
 
 
 def build_pipeline() -> Pipeline:
     """Create a single pipeline that works for train + inference."""
     categorical_features = [
-        "Gender",
-        "Married",
-        "Dependents",
-        "Education",
-        "Self_Employed",
-        "Property_Area",
+        "person_gender",
+        "person_education",
+        "person_home_ownership",
+        "loan_intent",
+        "previous_loan_defaults_on_file",
     ]
     numeric_features = [
-        "ApplicantIncome",
-        "CoapplicantIncome",
-        "LoanAmount",
-        "Loan_Amount_Term",
-        "Credit_History",
+        "person_age",
+        "person_income",
+        "person_emp_exp",
+        "loan_amnt",
+        "loan_int_rate",
+        "loan_percent_income",
+        "cb_person_cred_hist_length",
+        "credit_score",
     ]
 
     categorical_transformer = Pipeline(
@@ -147,7 +151,7 @@ def train_and_save(
 
 def _parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Train and save loan approval model.")
-    p.add_argument("--data", default="data/loan_prediction.csv", help="Path to CSV dataset")
+    p.add_argument("--data", default="data/loan_data.csv", help="Path to CSV dataset")
     p.add_argument("--model-out", default="artifacts/model.joblib", help="Output .joblib model path")
     p.add_argument("--metadata-out", default="artifacts/metadata.json", help="Output metadata JSON path")
     return p.parse_args()
